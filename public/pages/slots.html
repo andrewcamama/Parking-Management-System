@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slot Monitor — ParkFlow Parking Management System</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand-wordmark">ParkFlow</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="/" class="nav-link">Dashboard</a>
+          <a href="/entry" class="nav-link">Vehicle Entry</a>
+          <a href="/slots" class="nav-link active">Slot Monitor</a>
+          <a href="/exit" class="nav-link">Vehicle Exit</a>
+          <a href="/customers" class="nav-link">Customers</a>
+          <a href="/subscriptions" class="nav-link">Subscriptions</a>
+        </nav>
+        <div class="topbar-cta">
+          <a href="/entry" class="btn btn-primary btn-sm">Register Entry</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Parking Slot Monitoring</h1>
+          <p class="page-subtitle">Color-coded live bay status across zones. Occupied and Available states update via MySQL triggers.</p>
+        </div>
+        <button id="btn-refresh-slots" type="button" class="btn btn-secondary">Refresh Slots</button>
+      </div>
+
+      <div id="alert-region" class="alert-region" aria-live="polite"></div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="btn-row">
+            <label for="filter-zone" style="margin-right: 4px;">Zone:</label>
+            <select id="filter-zone">
+              <option value="">All Zones</option>
+            </select>
+          </div>
+
+          <div class="segmented-bar" role="group" aria-label="Filter slots by status">
+            <button type="button" class="seg-btn active" data-status="">All</button>
+            <button type="button" class="seg-btn" data-status="Available">Available</button>
+            <button type="button" class="seg-btn" data-status="Occupied">Occupied</button>
+            <button type="button" class="seg-btn" data-status="Maintenance">Maintenance</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:20px; font-size:0.86rem; margin-bottom:18px;">
+          <span class="status-with-icon status-available">
+            <svg class="status-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 8.2L7.1 10.1L10.8 6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Green — Available (Ready)
+          </span>
+          <span class="status-with-icon status-occupied">
+            <svg class="status-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.7 5.7L10.3 10.3M10.3 5.7L5.7 10.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Red — Occupied (Active Vehicle)
+          </span>
+          <span class="status-with-icon status-maintenance">
+            <svg class="status-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2L14 13H2L8 2.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 6.4V9.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.2" r="0.7" fill="currentColor"/></svg>
+            Amber — Maintenance (Unavailable)
+          </span>
+        </div>
+
+        <div id="slots-container">
+          <div class="empty-state">Loading parking slots...</div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/slots.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "ParkFlow — Parking Management System",
+  "description": "MySQL-backed Parking Management System with stored procedures, functions, triggers, Express API, and vanilla HTML/CSS/JS dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

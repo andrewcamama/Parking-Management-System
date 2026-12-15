@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vehicle Entry — ParkFlow Parking Management System</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand-wordmark">ParkFlow</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="/" class="nav-link">Dashboard</a>
+          <a href="/entry" class="nav-link active">Vehicle Entry</a>
+          <a href="/slots" class="nav-link">Slot Monitor</a>
+          <a href="/exit" class="nav-link">Vehicle Exit</a>
+          <a href="/customers" class="nav-link">Customers</a>
+          <a href="/subscriptions" class="nav-link">Subscriptions</a>
+        </nav>
+        <div class="topbar-cta">
+          <a href="/entry" class="btn btn-primary btn-sm">Register Entry</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Register Vehicle Entry</h1>
+          <p class="page-subtitle">Assign a matching parking slot and check subscription eligibility via stored procedure.</p>
+        </div>
+        <a href="/slots" class="btn btn-secondary">View Slot Availability</a>
+      </div>
+
+      <div id="alert-region" class="alert-region" aria-live="polite"></div>
+
+      <div class="grid-two-col">
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Entry Details</h2>
+            <span class="panel-meta">Calls sp_RegisterVehicleEntry</span>
+          </div>
+
+          <form id="entry-form" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="plate-number">Plate Number *</label>
+              <input
+                id="plate-number"
+                name="plate_number"
+                type="text"
+                class="input-uppercase"
+                placeholder="e.g. NGA-4021"
+                maxlength="20"
+                required
+              />
+              <span id="plate-error" class="field-error" hidden></span>
+              <span class="field-hint">3–15 alphanumeric characters (letters, numbers, hyphens).</span>
+            </div>
+
+            <div class="form-group">
+              <label for="vehicle-type">Vehicle Type *</label>
+              <select id="vehicle-type" name="vehicle_type" required>
+                <option value="">Select vehicle type...</option>
+                <option value="Motorcycle">Motorcycle</option>
+                <option value="Car">Car</option>
+                <option value="SUV">SUV</option>
+                <option value="Van">Van</option>
+                <option value="Truck">Truck</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="customer-id">Registered Customer (Optional)</label>
+              <select id="customer-id" name="customer_id">
+                <option value="">Walk-in Driver (No Customer Account)</option>
+              </select>
+              <span id="subscription-check-hint" class="field-hint">Select a customer to verify subscription status by today's date.</span>
+              <div id="customer-vehicles-quick" class="btn-row" hidden></div>
+            </div>
+
+            <div class="form-group">
+              <label for="zone-id">Preferred Zone (Optional)</label>
+              <select id="zone-id" name="zone_id">
+                <option value="">Auto-assign any available matching zone</option>
+              </select>
+              <span class="field-hint">Database blocks entry if no matching slot is available.</span>
+            </div>
+
+            <div class="form-group full">
+              <label for="entry-notes">Entry Notes (Optional)</label>
+              <input
+                id="entry-notes"
+                name="notes"
+                type="text"
+                maxlength="255"
+                placeholder="e.g. Visitor pass, fleet delivery, or gate remarks"
+              />
+            </div>
+
+            <div class="form-group full">
+              <div class="btn-row">
+                <button type="submit" id="btn-submit-entry" class="btn btn-primary">
+                  Register Entry &amp; Assign Slot
+                </button>
+                <button type="reset" id="btn-reset-entry" class="btn btn-secondary">Clear Form</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <div>
+          <section class="panel" id="ticket-panel" hidden>
+            <div class="panel-header">
+              <h2 class="panel-title">Assigned Parking Ticket</h2>
+              <span class="status-label status-active">Slot Occupied</span>
+            </div>
+            <dl class="kv-list" id="ticket-details"></dl>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Standard Rate Schedule</h2>
+              <span class="panel-meta">Subscribers park free while active</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Vehicle Type</th>
+                    <th class="text-right">Base (2h)</th>
+                    <th class="text-right">Hourly</th>
+                    <th class="text-right">Daily Max</th>
+                    <th class="text-right">Grace</th>
+                  </tr>
+                </thead>
+                <tbody id="rates-body">
+                  <tr>
+                    <td colspan="5" class="empty-state">Loading rate table...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/js/entry.js"></script>
+  </body>
+</html>

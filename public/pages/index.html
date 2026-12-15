@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — ParkFlow Parking Management System</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand-wordmark">ParkFlow</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="/" class="nav-link active">Dashboard</a>
+          <a href="/entry" class="nav-link">Vehicle Entry</a>
+          <a href="/slots" class="nav-link">Slot Monitor</a>
+          <a href="/exit" class="nav-link">Vehicle Exit</a>
+          <a href="/customers" class="nav-link">Customers</a>
+          <a href="/subscriptions" class="nav-link">Subscriptions</a>
+        </nav>
+        <div class="topbar-cta">
+          <a href="/entry" class="btn btn-primary btn-sm">Register Entry</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Parking Operations Dashboard</h1>
+          <p class="page-subtitle">
+            Live slot capacity, active parked vehicles, and daily revenue summary.
+            <span id="dashboard-sync" class="sync-meta"></span>
+          </p>
+        </div>
+        <div class="btn-row">
+          <button id="btn-refresh" type="button" class="btn btn-secondary">Refresh Data</button>
+          <a href="/exit" class="btn btn-primary">Process Exit</a>
+        </div>
+      </div>
+
+      <div id="alert-region" class="alert-region" aria-live="polite"></div>
+
+      <section class="kpi-grid" aria-label="Slot capacity summary">
+        <article class="kpi-card">
+          <div class="kpi-label">Total Active Slots</div>
+          <div class="kpi-value" id="kpi-total">—</div>
+          <div class="kpi-sub" id="kpi-maintenance">Maintenance: —</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Available Slots</div>
+          <div class="kpi-value text-success" id="kpi-available">—</div>
+          <div class="kpi-sub">Ready for assignment</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Occupied Slots</div>
+          <div class="kpi-value text-danger" id="kpi-occupied">—</div>
+          <div class="kpi-sub" id="kpi-occupancy-rate">Occupancy: —</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Today's Revenue</div>
+          <div class="kpi-value" id="kpi-revenue">—</div>
+          <div class="kpi-sub" id="kpi-exits">Completed exits today: —</div>
+        </article>
+      </section>
+
+      <div class="grid-two-col">
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Active Vehicles Currently Parked</h2>
+            <span class="panel-meta" id="active-count-label">0 vehicles</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Plate</th>
+                  <th>Type</th>
+                  <th>Slot</th>
+                  <th>Customer / Pass</th>
+                  <th class="text-right">Duration</th>
+                  <th class="text-right">Running Fee</th>
+                  <th class="text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="active-vehicles-body">
+                <tr>
+                  <td colspan="7" class="empty-state">Loading active vehicles...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Zone Capacity Overview</h2>
+            <a href="/slots" class="btn btn-secondary btn-sm">Open Slot Monitor</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Zone</th>
+                  <th>Level</th>
+                  <th class="text-right">Available</th>
+                  <th class="text-right">Occupied</th>
+                  <th class="text-right">Total</th>
+                </tr>
+              </thead>
+              <tbody id="zones-body">
+                <tr>
+                  <td colspan="5" class="empty-state">Loading zones...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Recent Completed Exits</h2>
+          <span class="panel-meta">Latest 8 checkouts</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket</th>
+                <th>Plate</th>
+                <th>Type</th>
+                <th>Slot</th>
+                <th>Exit Time</th>
+                <th class="text-right">Duration</th>
+                <th class="text-right">Amount Due</th>
+                <th>Payment</th>
+              </tr>
+            </thead>
+            <tbody id="recent-exits-body">
+              <tr>
+                <td colspan="8" class="empty-state">Loading exit history...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/dashboard.js"></script>
+  </body>
+</html>
